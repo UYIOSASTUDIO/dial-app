@@ -1,0 +1,38 @@
+body {
+    background-color: #000;
+    color: #fff;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+
+    /* Blockiert das native Scrollen und die Scrollbars vollständig */
+    overflow: hidden;
+}
+
+.mac-titlebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40px; /* Höhe der Drag-Zone */
+    z-index: 9999;
+}
+
+.app-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.camera-dial {
+    /* vmin garantiert ein perfektes 1:1 Verhältnis, ohne abgeschnitten zu werden */
+    width: 85vmin;
+    height: 85vmin;
+}
+
+.dial-inner-icons {
+    will-change: transform;
+}

@@ -1,0 +1,47 @@
+html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+.dial-scroll-track {
+    position: relative;
+    width: 100%;
+}
+
+.dial-sticky-wrapper {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    margin-bottom: -100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.camera-dial {
+    width: 450px;
+    height: 450px;
+    max-width: 100%;
+}
+
+.dial-inner-icons {
+    will-change: transform;
+    /* KEINE transition hier! Das übernimmt jetzt TypeScript. */
+}
+
+.snap-point {
+    height: 30vh; /* Kürzere Distanz für leichtes Überspringen mehrerer Icons */
+    width: 100%;
+    scroll-snap-align: start;
+
+    /* NORMAL ist der Schlüssel: Erlaubt das Scrollen über mehrere Punkte mit Schwung */
+    scroll-snap-stop: normal;
+}
+
+/* Der letzte Container MUSS 100vh groß sein, damit die TS-Logik bei genau 1.0 (100%) ankommt */
+.snap-point.last-snap {
+    height: 100vh;
+}
